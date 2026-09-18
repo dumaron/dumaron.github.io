@@ -3,6 +3,7 @@ title: "Monthly reports"
 date: 2026-09-12
 publishdate: 2026-09-12
 draft: false
+preview_image: "monthly-report-preview-image.jpg"
 tags:
 - finances
 - martin
@@ -15,7 +16,7 @@ tags:
 - visualization
 ---
 
-{{< img src="20260830_162055.jpg" >}}
+{{< img src="monthly-report-preview-image.jpg" >}}
 ##  Opportunities
 
 I am a happy  [zero-based budgeting](https://en.wikipedia.org/wiki/Zero-based_budgeting) adopter, mostly through the [YNAB](https://www.ynab.com/) app. Through their APIs, Martin integrates with YNAB to store a duplicate of all transactions in its database, complete with category and description. I believe this is a potentially useful set of data, one that is not usually available to oneself, and I wondered if there was an opportunity behind that.
