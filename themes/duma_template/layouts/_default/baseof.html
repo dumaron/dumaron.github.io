@@ -3,7 +3,9 @@
 <head>
 	<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title | safeHTML }} | {{ .Site.Title }}{{ end }}</title>
 	{{ partial "meta" . }}
-	{{ $style := resources.Get "style-v2.css" }}
+	{{- /* Fingerprinted so every CSS change gets a new URL and browsers
+	       never keep a stale copy (Hugo serves it with no cache headers). */}}
+	{{ $style := resources.Get "style-v2.css" | fingerprint }}
 	<link rel="stylesheet" href="{{ $style.Permalink }}">
 	{{ with .OutputFormats.Get "RSS" -}}
 		{{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .RelPermalink $.Site.Title | safeHTML }}

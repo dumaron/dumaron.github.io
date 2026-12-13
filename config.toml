@@ -1,4 +1,4 @@
-baseURL = "https://dumaron.github.io/"
+baseURL = "https://duma.website/"
 locale = "en-us"
 title = "Duma's website"
 theme = ["duma_template"]
@@ -12,7 +12,12 @@ enableRobotsTXT = true
   mainSections = ["posts"]
 
 [imaging]
-  quality = 85
+  [imaging.jpeg]
+    quality = 85
+  [imaging.webp]
+    quality = 85
+  [imaging.avif]
+    quality = 85
 
 [markup]
   [markup.goldmark.renderer]

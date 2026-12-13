@@ -377,3 +377,112 @@ pre {
 .callout-body {
     margin-left: 2rem;
 }
+/* Encyclical layout (front matter `layout: encyclical`): numbered
+   paragraphs, papal-encyclical style. obsidian-to-blog injects each number
+   as a self-link <a class="encyclical-number" id="n5" href="#n5">5.</a> at
+   the start of its paragraph, so a single paragraph can be shared as
+   …/#n5. A number followed by a non-paragraph block (code, list, image…)
+   sits alone in <p class="encyclical-number-block">. Wide screens hang the
+   number in the left gutter; narrow ones keep it inline. */
+.encyclical-number {
+    --encyclical-number-color: #a6a08c;
+    --encyclical-number-highlight: #d9a200; /* pineapple yellow, dark enough to read as text */
+    color: var(--encyclical-number-color);
+    font-weight: 400; /* overrides `main a { font-weight: bold }` */
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    /* No margin: the space after the link already separates it from the
+       text. */
+    scroll-margin-top: 1.5rem;
+
+    &:hover {
+        color: var(--text-color);
+        text-decoration: none;
+    }
+
+    /* Reached through a shared #nN link. */
+    &:target {
+        color: var(--encyclical-number-highlight);
+        font-weight: 700;
+    }
+
+    /* Hang in the left gutter, right-aligned against the text. */
+    @media screen and (min-width: 960px) {
+        position: absolute;
+        top: 0;
+        right: calc(100% + .6rem);
+    }
+}
+
+@media screen and (min-width: 960px) {
+    p:has(> .encyclical-number) {
+        position: relative;
+    }
+}
+
+.encyclical-number-block {
+    margin-bottom: .25rem;
+}
+
+/* Attributed quotes, book-epigraph style. obsidian-to-blog turns a
+   `~ author` line right after a `>` quote into <cite class="quote-author">
+   in its own last paragraph. Quotes with an author sit in a narrow block
+   pushed to the right edge, set right-aligned, with the attribution
+   underneath, as at the head of a book chapter. Italic by default, with
+   curly quotes around the text: the closing one hangs into the right
+   margin so the words stay flush right. Plain quotes are left alone. */
+blockquote:has(.quote-author) {
+    width: min(55%, 26rem);
+    margin: 2.5rem 0 3.5rem auto;
+    padding: 0;
+    --quote-mark-color: #a6a08c;
+    text-align: right;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    font-style: italic;
+
+    p {
+        margin: 0;
+    }
+
+    /* Opening mark on the first paragraph, closing mark on the last one
+       before the author. */
+    > p:first-child::before {
+        content: "\201C";
+        color: var(--quote-mark-color);
+    }
+
+    > p:has(+ p > .quote-author)::after {
+        content: "\201D";
+        color: var(--quote-mark-color);
+        margin-right: -.4em;
+    }
+
+    @media screen and (max-width: 800px) {
+        width: 80%;
+        margin: 1.5rem 0 2.5rem auto;
+    }
+}
+
+.quote-author {
+    display: block;
+    margin-top: .6rem;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 1.4;
+
+    &::before {
+        content: "\2014\00a0";
+    }
+
+    a {
+        color: var(--text-color);
+        font-weight: 400;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+    }
+}

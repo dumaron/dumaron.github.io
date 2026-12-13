@@ -2,8 +2,8 @@ name = "duma_template"
 license = "MIT"
 licenselink = "https://github.com/vimux/blank/blob/master/LICENSE"
 description = "The template for my website"
-homepage = "https://dumaron.github.io"
+homepage = "https://duma.website"
 
 [author]
   name = "Duma"
-  homepage = "https://dumaron.github.io"
+  homepage = "https://duma.website"
